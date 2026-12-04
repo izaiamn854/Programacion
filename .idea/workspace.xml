@@ -5,7 +5,12 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="6f54a001-3dfd-463c-8351-e9bea525569c" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/H07 - Muchos datos en un solo lugar. Arrays/07 - Ejercicios de Arrays/Ej38/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/H07 - Muchos datos en un solo lugar. Arrays/07 - Ejercicios de Arrays/Ej38/Main.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/H07 - Muchos datos en un solo lugar. Arrays/07 - Ejercicios de Arrays/Ej44/Clases/Bosque.java" beforeDir="false" afterPath="$PROJECT_DIR$/H07 - Muchos datos en un solo lugar. Arrays/07 - Ejercicios de Arrays/Ej44/Clases/Bosque.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Programacion.iml" beforeDir="false" afterPath="$PROJECT_DIR$/Programacion.iml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -57,7 +62,7 @@
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
     "onboarding.tips.debug.path": "C:/Users/izaiamn854/Documents/1ºDAM/Programacion/src/Main.java",
-    "project.structure.last.edited": "Modules",
+    "project.structure.last.edited": "Project",
     "project.structure.proportion": "0.15",
     "project.structure.side.proportion": "0.2",
     "settings.editor.selected.configurable": "preferences.pluginManager",
@@ -121,6 +126,9 @@
       <workItem from="1795429090911" duration="15000" />
       <workItem from="1795431354539" duration="1126000" />
       <workItem from="1795432500987" duration="2533000" />
+      <workItem from="1795511936337" duration="55000" />
+      <workItem from="1795512017130" duration="8483000" />
+      <workItem from="1795764311266" duration="8238000" />
     </task>
     <servers />
   </component>

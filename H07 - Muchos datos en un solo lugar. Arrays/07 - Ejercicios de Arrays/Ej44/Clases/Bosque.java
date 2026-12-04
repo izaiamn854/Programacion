@@ -115,6 +115,29 @@ public class Bosque {
             System.out.printf("%n");
         }
     }
+    public void mostrarInformeFinal() {
+        int calcinadas = 0;
+        int salvadas = 0;
+        int barreras = 0;
+        int totalParcelas = this.mapa.length * this.mapa[0].length;
 
+        for (int f = 0; f < this.mapa.length; f++) {
+            for (int c = 0; c < this.mapa[f].length; c++) {
+                if (!this.mapa[f][c].estaIntacta()) {
+                    calcinadas++;
+                } else if (this.mapa[f][c].esCombustible()) {
+                    salvadas++;
+                } else {
+                    barreras++;
+                }
+            }
+        }
 
+        double porcentaje = (calcinadas * 100.0) / totalParcelas;
+
+        System.out.printf("- Superficie calcinada: %d parcelas (%.1f%%)%n", calcinadas, porcentaje);
+        System.out.printf("- Bosque intacto: %d parcela(s) combustible(s) salvada(s)%n", salvadas);
+        System.out.printf("- Barreras naturales y artificiales (Agua/Cortafuegos/Roca): %d parcelas%n", barreras);
+
+    }
 }
