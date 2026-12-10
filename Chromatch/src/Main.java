@@ -10,9 +10,13 @@ public class Main {
 
     }
 
-    private static String[] leerMovimiento(Scanner entrada) {
+    private static Coordenada[] leerMovimiento(Scanner entrada) {
         String linea;
         String[] coordenadas;
+
+        Coordenada[] coordenadaOrigenDestino  = new Coordenada[2];
+
+
         boolean  acabar = false;
 
         do{
@@ -23,18 +27,8 @@ public class Main {
             if(!acabar){
                 coordenadas = linea.split(" ");
                 if (coordenadas.length == 2) {
-                    for(String coordenada : coordenadas){
-                        try {
-                            if (coordenada.charAt(0) <= 'A' || coordenada.charAt(0) >= 'Z' &&  Integer.parseInt(coordenada.substring(1)) <= 0 ) {
-                                throw new IllegalArgumentException("Formato de coordenada incorrecto no es una letra valida.");
-                            } else {
-                                acabar = true;
-                            }
-                        } catch (NumberFormatException e){
-                            System.out.println("Formato de coordenada incorrecto no son numeros.");
-                        }
-
-                    }
+                    coordenadaOrigenDestino[0] = new Coordenada(coordenadas[0]);
+                    coordenadaOrigenDestino[0] = new Coordenada(coordenadas[1]);
                 } else {
                     throw new IllegalArgumentException("Formato de coordenada incorrecto solo se pueden poner dos cordenadas.");
                 }
