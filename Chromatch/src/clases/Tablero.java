@@ -217,7 +217,7 @@ public class Tablero {
 
     private int obtenerFicha(Coordenada coordenada) {
         int ficha = -1;
-
+        ficha = this.tablero.
         return ficha;
     }
 }
