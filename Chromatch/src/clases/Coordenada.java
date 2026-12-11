@@ -17,7 +17,7 @@ public class Coordenada {
         }
 
         this.columna = letra - 'A';
-        this.fila = Integer.parseInt(coordenada.substring(1));
+        this.fila = Integer.parseInt(coordenada.substring(1)) - 1;
     }
 
     public int getFila() {
@@ -27,4 +27,5 @@ public class Coordenada {
     public int getColumna() {
         return columna;
     }
+
 }

@@ -83,8 +83,9 @@ public class Tablero {
      *
      * @return the int [ ]
      */
-    public int[] getDimension() {
-        return new int[] {this.tablero.length, this.tablero[0].length };
+    public int getDimension() {
+
+        return this.tablero.length;
     }
 
     /**
@@ -95,8 +96,8 @@ public class Tablero {
      * @return the boolean
      */
     public boolean checkCoordenadas(int f, int c){
-        int[] dim = this.getDimension();
-        return f >= 0 && f < dim[0] && c >= 0 && c < dim[1];
+        int dim = this.getDimension();
+        return f >= 0 && f < dim && c >= 0 && c < dim;
     }
 
     /**
@@ -107,7 +108,7 @@ public class Tablero {
      * @return the boolean
      */
     public boolean esVacia(int f, int c){
-        return 0 == this.tablero[f][c];
+        return this.checkCoordenadas(f,c) && this.tablero[f][c] == VACIO;
     }
 
     private void colocarFicha(int f, int c){
@@ -148,7 +149,7 @@ public class Tablero {
         }
         System.out.println();
         for (int i = 0; i < this.tablero.length; i++) {
-            System.out.printf("%2d", i);
+            System.out.printf("%2d", i+1);
             System.out.print(MARCO_TABLERO[5]);
             for (int j = 0; j < this.tablero.length; j++) {
                 if (this.tablero[i][j] != VACIO) {
@@ -197,6 +198,26 @@ public class Tablero {
         if(this.checkCoordenadas(f,c)){
             ficha = this.tablero[f][c];
         }
+        return ficha;
+    }
+
+    private boolean checkCoordenada(Coordenada coordenada) {
+        boolean coordenadaValida = false;
+
+        if (coordenada.getFila() >= 0 &&
+                coordenada.getFila() < this.tablero.length &&
+                coordenada.getColumna() >= 0 &&
+                coordenada.getColumna() < this.tablero.length) {
+
+            coordenadaValida = true;
+        }
+
+        return coordenadaValida;
+    }
+
+    private int obtenerFicha(Coordenada coordenada) {
+        int ficha = -1;
+
         return ficha;
     }
 }
