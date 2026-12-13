@@ -1,5 +1,4 @@
 package clases;
-
 /**
  * The type Tablero.
  */
@@ -60,6 +59,7 @@ public class Tablero {
             "Y",
             "Z"
     };
+    private static final int[][] DIRECCIONES = { {-1, 0}, {1, 0}, {0, -1}, {0,1} };
 
     private int[][] tablero;
 
@@ -70,12 +70,18 @@ public class Tablero {
      * @param dimension the dimension
      */
     public Tablero(int dimension) {
-        if ((dimension >= 5) || (dimension <= 10)) {
+        if ((dimension >= 5) && (dimension <= 10)) {
             this.tablero = new int[dimension][dimension];
+
+            for (int i = 0; i < this.tablero.length; i++) {
+                for (int j = 0; j < this.tablero[i].length; j++) {
+                    this.tablero[i][j] = VACIO;
+                }
+            }
         } else  {
             throw  new IllegalArgumentException("**Error: la dimensión del tablero debe estar comprendida entre 5 y 10.");
         }
-        rellenarHuecos();
+
     }
 
     /**
@@ -84,7 +90,6 @@ public class Tablero {
      * @return the int [ ]
      */
     public int getDimension() {
-
         return this.tablero.length;
     }
 
@@ -195,7 +200,7 @@ public class Tablero {
     public int obtenerFicha(int f, int c){
         int ficha = -1;
 
-        if(this.checkCoordenadas(f,c)){
+        if(checkCoordenadas(f,c)){
             ficha = this.tablero[f][c];
         }
         return ficha;
@@ -216,9 +221,170 @@ public class Tablero {
     }
 
     private int obtenerFicha(Coordenada coordenada) {
-        int ficha = -1;
-        ficha = this.tablero.
+        int ficha ;
+        ficha = this.tablero[coordenada.getFila()][coordenada.getColumna()];
         return ficha;
     }
+
+    private void colocarFicha(Coordenada coordenada, int ficha){
+        this.tablero[coordenada.getFila()][coordenada.getColumna()] = ficha;
+    }
+    private boolean sonAdyacentes(Coordenada[] coordenadas) {
+        Coordenada coordenada1 = coordenadas[0];
+        Coordenada coordenada2 = coordenadas[1];
+
+        boolean adyacentes = false;
+        int i = 0;
+
+        while (i < DIRECCIONES.length && !adyacentes) {
+            if (coordenada1.getFila() + DIRECCIONES[i][0] == coordenada2.getFila()
+            && coordenada1.getColumna() + DIRECCIONES[i][1] == coordenada2.getColumna()) {
+                adyacentes = true;
+            }
+            i++;
+        }
+        return adyacentes;
+    }
+    public void intercambiarFichas(Coordenada[] coordenadas){
+        Coordenada coordenada1 = coordenadas[0];
+        Coordenada coordenada2 = coordenadas[1];
+        int ficha1;
+        int ficha2;
+
+        if(sonAdyacentes(coordenadas)){
+            ficha1 = obtenerFicha(coordenada1);
+            ficha2 = obtenerFicha(coordenada2);
+
+            colocarFicha(coordenada1, ficha2);
+            colocarFicha(coordenada2, ficha1);
+        } else {
+            throw new IllegalArgumentException("**Error: Las fichas no son adyacentes.");
+        }
+    }
+
+    private boolean[][] detectarCombinacionHorizontales() {
+        boolean[][] combinacionHorizontales = new boolean[getDimension()][getDimension()];
+
+        for (int i = 0; i < this.tablero.length; i++) {
+            for (int j = 0; j < this.tablero[i].length - 2; j++) {
+
+                if (this.tablero[i][j] != VACIO
+                        && this.tablero[i][j] == this.tablero[i][j + 1]
+                        && this.tablero[i][j] == this.tablero[i][j + 2]) {
+
+                    combinacionHorizontales[i][j] = true;
+                    combinacionHorizontales[i][j + 1] = true;
+                    combinacionHorizontales[i][j + 2] = true;
+                }
+            }
+        }
+
+        return combinacionHorizontales;
+    }
+    private boolean[][] detectarCombinacionVerticales() {
+        boolean[][] combinacionVerticales = new boolean[getDimension()][getDimension()];
+
+        for (int i = 0; i < this.tablero.length - 2; i++) {
+            for (int j = 0; j < this.tablero[i].length; j++) {
+
+                if (this.tablero[i][j] != VACIO
+                        && this.tablero[i][j] == this.tablero[i + 1][j]
+                        && this.tablero[i][j] == this.tablero[i + 2][j]) {
+
+                    combinacionVerticales[i][j] = true;
+                    combinacionVerticales[i + 1][j] = true;
+                    combinacionVerticales[i + 2][j] = true;
+                }
+            }
+        }
+
+        return combinacionVerticales;
+    }
+
+    private boolean[][] detectarCombinaciones(){
+        boolean[][] combinacion = new boolean[getDimension()][getDimension()];
+        boolean[][] combinacionHorizontales = detectarCombinacionHorizontales();
+        boolean[][] combinacionVerticales = detectarCombinacionVerticales();
+
+
+        for (int i = 0; i < this.tablero.length; i++) {
+            for (int j = 0; j < this.tablero[i].length; j++) {
+
+                if (combinacionHorizontales[i][j] || combinacionVerticales[i][j]) {
+                    combinacion[i][j] = true;
+                }
+            }
+        }
+
+        return combinacion;
+    }
+
+    private int eliminarFichas(boolean[][] combinaciones){
+        int fichasEliminadas = 0;
+
+        for (int i = 0; i < this.tablero.length; i++) {
+            for (int j = 0; j < this.tablero[i].length; j++) {
+
+                if (combinaciones[i][j]) {
+                    this.tablero[i][j] = VACIO;
+                    fichasEliminadas++;
+                }
+            }
+        }
+        return fichasEliminadas;
+    }
+
+    public int resolverCombinacion(){
+        int fichasEliminadas = 0;
+        boolean[][] combinaciones;
+        boolean combinacion;
+        do {
+            int fila = 0;
+            int columna = 0;
+            combinacion = false;
+
+            combinaciones = detectarCombinaciones();
+            fichasEliminadas += eliminarFichas(combinaciones);
+            aplicarGravedad();
+            rellenarHuecos();
+            combinaciones = detectarCombinaciones();
+
+            while (fila < this.tablero.length && !combinacion) {
+                columna = 0;
+                while (columna < this.tablero.length && !combinacion ){
+                    if (combinaciones[fila][columna]){
+                        combinacion = true;
+                    }
+                    columna++;
+                }
+                fila++;
+            }
+
+        }while(combinacion);
+
+        return fichasEliminadas;
+    }
+
+    public void aplicarGravedad() {
+        for (int j = 0; j < this.tablero.length; j++) {
+            for (int i = this.tablero.length - 1; i > 0; i--) {
+
+                if (this.tablero[i][j] == VACIO) {
+
+                    int k = i - 1;
+
+                    while (k >= 0 && this.tablero[k][j] == VACIO) {
+                        k--;
+                    }
+
+                    if (k >= 0) {
+                        this.tablero[i][j] = this.tablero[k][j];
+                        this.tablero[k][j] = VACIO;
+                    }
+                }
+            }
+        }
+    }
+
 }
 

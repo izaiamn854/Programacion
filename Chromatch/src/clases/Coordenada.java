@@ -6,18 +6,25 @@ public class Coordenada {
 
     public Coordenada(String coordenada) {
         char letra;
+        int numero;
 
-
-        if (coordenada.length() < 2) {
+        if (coordenada == null || coordenada.length() < 2) {
             throw new IllegalArgumentException("Formato de coordenada incorrecto.");
-        }
-        letra = coordenada.toUpperCase().charAt(0);
-        if (letra < 'A' || letra > 'Z') {
-            throw new IllegalArgumentException("Formato de coordenada incorrecto.");
-        }
+        } else {
+            letra = coordenada.toUpperCase().charAt(0);
+            try {
+                numero = Integer.parseInt(coordenada.substring(1));
+            } catch (NumberFormatException e) {
+                throw new IllegalArgumentException("Formato de coordenada incorrecto.");
+            }
 
-        this.columna = letra - 'A';
-        this.fila = Integer.parseInt(coordenada.substring(1)) - 1;
+            if (letra < 'A' || letra > 'Z' || numero < 1) {
+                throw new IllegalArgumentException("Formato de coordenada incorrecto.");
+            } else {
+                this.columna = letra - 'A';
+                this.fila = numero - 1;
+            }
+        }
     }
 
     public int getFila() {
